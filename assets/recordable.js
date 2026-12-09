@@ -406,7 +406,8 @@ export function analyze(text) {
 
 export function rowVerdict(row) {
   const c = classify(row);
-  if (!c.registered) return c.required ? "unregistered" : c.recommended ? "recommended" : "reference";
+  if (c.kind === "reference") return "reference";
+  if (!c.registered) return c.required ? "unregistered" : "recommended";
   if (!parseDate(row.regdateRaw) || parseYears(row.retentionRaw) === null || !row.placeRaw) return "thin";
   return "record";
 }
